@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe8f7">
 <title>Gemlist — สมุดงานอินฟลู</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gemlist">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mitr@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mitr@5/500.css">
@@ -512,14 +519,18 @@ function vSettings(){const s=S.settings;const T=(k,l,d)=>'<button class="tog" on
   +'<div class="glass card"><div class="dsp" style="margin-bottom:8px">คำลงท้ายในข้อความตามเงิน</div>'+sg('polite',[['ค่ะ','ค่ะ'],['ครับ','ครับ'],['','ไม่ใส่']])+'</div>'
   +syncCard()
   +'<div class="glass card"><div class="dsp">ข้อมูล</div><p class="sm mute" style="margin:4px 0 12px">ข้อมูลเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้ สำรองไว้เป็นไฟล์กันหาย</p><div class="two"><button class="btn teal" onclick="expData()">สำรองข้อมูล</button><button class="btn ghost" onclick="$(\'fileImp\').click()">นำเข้าข้อมูล</button></div><div style="height:10px"></div><button class="btn danger block" onclick="wipe()">ล้างข้อมูลทั้งหมด</button></div>'
-  +'<div class="glass card"><div class="dsp">บัญชี</div><p class="sm mute" style="margin:4px 0 0">ลิงก์โปรไฟล์สาธารณะยังไม่มีในเวอร์ชันนี้</p></div><p class="xs mute" style="text-align:center">Gemlist · เวอร์ชันทดลอง 0.5</p>'}
+  +'<div class="glass card"><div class="dsp">บัญชี</div><p class="sm mute" style="margin:4px 0 0">ลิงก์โปรไฟล์สาธารณะยังไม่มีในเวอร์ชันนี้</p></div><p class="xs mute" style="text-align:center">Gemlist · เวอร์ชันทดลอง 0.6</p>'}
 function togS(k){S.settings[k]=!S.settings[k];S.su=Date.now();save();render()}
 function setS(k,v){S.settings[k]=v;S.su=Date.now();save();render()}
-function expData(){flush();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{sync:undefined}),null,1)],{type:'application/json'}));a.download='gemlist-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('สำรองข้อมูลแล้ว')}catch(e){toast('สำรองไม่สำเร็จในเบราว์เซอร์นี้')}}
+function expData(){flush();const name='gemlist-backup-'+today()+'.json',txt=JSON.stringify(Object.assign({},S,{sync:undefined}),null,1);
+  const dl=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('สำรองข้อมูลแล้ว')}catch(e){toast('สำรองไม่สำเร็จในเบราว์เซอร์นี้')}};
+  try{const f=new File([txt],name,{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).then(()=>toast('สำรองข้อมูลแล้ว'),e=>{if(!e||e.name!=='AbortError')dl()});return}}catch(e){}
+  dl()}
 $('fileImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs)||!d.profile)throw 0;if(!confirm('นำเข้าข้อมูลนี้แทนข้อมูลปัจจุบันทั้งหมด?'))return;const m=merge(d),now=Date.now(),del=Object.assign({},S.deleted),ids={};m.jobs.forEach(j=>{ids[j.id]=1;j.u=now;j.sample=false;delete del[j.id]});S.jobs.forEach(j=>{if(!ids[j.id])del[j.id]=now});m.sync=S.sync;m.deleted=del;m.pu=now;m.su=now;m.sample=false;m.onboarded=true;S=m;save();render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Gemlist')}};r.readAsText(f)};
 function wipe(){if(!confirm(S.sync.url?'ล้างข้อมูลในเครื่องนี้และยกเลิกการเชื่อมต่อ? ข้อมูลใน Google Sheet จะยังอยู่':'ล้างงานและโปรไฟล์ทั้งหมดในเครื่องนี้? กู้คืนไม่ได้'))return;clearTimeout(syncT);clearTimeout(retryT);clearTimeout(soonT);soonT=0;S=blank();try{localStorage.removeItem(SK)}catch(e){}mem=null;tab='home';render()}
 render();
 if(S.sync.url)doSync();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
