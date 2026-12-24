@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe8f7">
-<title>Shimmer — สมุดงานอินฟลู</title>
+<title>Gemlist — สมุดงานอินฟลู</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mitr@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/mitr@5/500.css">
@@ -143,7 +143,7 @@ details summary{list-style:none;font-family:'Mitr';color:var(--pri);padding:14px
 <input type="file" id="fileAva" accept="image/*" hidden>
 <input type="file" id="fileImp" accept=".json,application/json" hidden>
 <script type="text/plain" id="gsCode">
-/* Shimmer Sync - วางทับโค้ดทั้งหมดในหน้า Apps Script แล้ว Deploy เป็น Web app */
+/* Gemlist Sync - วางทับโค้ดทั้งหมดในหน้า Apps Script แล้ว Deploy เป็น Web app */
 var SECRET = '__SECRET__';
 var ST = ['รับงานแล้ว', 'ได้รับสินค้าแล้ว', 'เริ่มถ่ายแล้ว', 'ตัดต่อแล้ว', 'ส่งดราฟแรกแล้ว', 'ส่งดราฟแก้ไขแล้ว', 'สำเร็จแล้ว', 'ส่งเอกสารรับเงินแล้ว', 'รอรับเงิน', 'ได้รับเงินแล้ว'];
 var HEAD = ['รหัสงาน', 'แบรนด์', 'สถานะ', 'ส่งดราฟ', 'โพสต์จริง', 'ค่าจ้าง', 'เครดิต (วัน)', 'สินค้า', 'แก้ไขล่าสุด', 'ข้อมูลของแอป (ห้ามแก้)'];
@@ -317,7 +317,7 @@ function render(){
 }
 const nb=a=>'<button class="'+(tab===a[0]?'on':'')+'" onclick="go(\''+a[0]+'\')">'+ic(a[2])+a[1]+'</button>';
 /* ---------- onboarding ---------- */
-function vOnboard(){return '<div style="padding-top:12vh;text-align:center"><div class="num" style="font-size:38px;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(127,92,255,.35))">Shimmer <span class="spark" style="-webkit-text-fill-color:var(--pri)">✦</span></div><p class="mute" style="margin:8px 0 26px">สมุดงานของอินฟลู · จดงาน ตามเงิน โชว์โปรไฟล์</p><div class="glass card" style="text-align:left"><label style="margin-top:0">ให้เรียกคุณว่าอะไรดี</label><input id="obName" placeholder="ชื่อหรือชื่อช่อง" maxlength="40"><div style="height:14px"></div><button class="btn block" onclick="startApp(false)">เริ่มจดงานแรก ✦</button><div style="height:10px"></div><button class="btn ghost block" onclick="startApp(true)">ลองดูพร้อมข้อมูลตัวอย่าง</button></div><p class="xs mute">เวอร์ชันทดลอง · ข้อมูลเก็บอยู่ในเครื่องนี้เท่านั้น</p></div>'}
+function vOnboard(){return '<div style="padding-top:12vh;text-align:center"><div class="num" style="font-size:38px;background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 10px rgba(127,92,255,.35))">Gemlist <span class="spark" style="-webkit-text-fill-color:var(--pri)">✦</span></div><p class="mute" style="margin:8px 0 26px">สมุดงานของอินฟลู · จดงาน ตามเงิน โชว์โปรไฟล์</p><div class="glass card" style="text-align:left"><label style="margin-top:0">ให้เรียกคุณว่าอะไรดี</label><input id="obName" placeholder="ชื่อหรือชื่อช่อง" maxlength="40"><div style="height:14px"></div><button class="btn block" onclick="startApp(false)">เริ่มจดงานแรก ✦</button><div style="height:10px"></div><button class="btn ghost block" onclick="startApp(true)">ลองดูพร้อมข้อมูลตัวอย่าง</button></div><p class="xs mute">เวอร์ชันทดลอง · ข้อมูลเก็บอยู่ในเครื่องนี้เท่านั้น</p></div>'}
 function startApp(sample){const n=$('obName').value.trim();S.onboarded=true;if(sample)loadSample(n);else S.profile.name=n;save();render();if(!sample)openForm()}
 function loadSample(n){const t=today(),J=(o)=>Object.assign({id:uid(),contact:'',channel:'',brief:'',deliv:[],place:'',link:'',payType:'money',fee:0,wht:true,vat:false,productName:'',productValue:0,creditDays:30,status:0,invoiceDate:null,paidDate:null,note:''},o);
   S.profile=Object.assign(blank().profile,{name:n||'มายด์',tagline:'Beauty & Lifestyle Creator',bio:'รีวิวสกินแคร์ คาเฟ่ และของใช้น่ารัก เล่าแบบเพื่อนบอกเพื่อน งานไว ส่งตรงเวลา',cats:'บิวตี้, คาเฟ่, ไลฟ์สไตล์',city:'กรุงเทพฯ',email:'hello@example.com',line:'@mind.review',socials:[{p:'Instagram',u:'instagram.com/example',f:'48K'},{p:'TikTok',u:'tiktok.com/@example',f:'120K'}],rates:[{t:'Reel / TikTok 1 คลิป',p:'5000'},{t:'Story 3 เฟรม',p:'1500'}],works:[{t:'รีวิวเซรั่ม 7 วัน',u:'example.com/work1'},{t:'Vlog คาเฟ่เปิดใหม่',u:'example.com/work2'}]});
@@ -484,7 +484,7 @@ function syncCard(){const c=S.sync;if(c.url)return '<div class="glass card"><div
 function openSyncSetup(){if(!S.sync.key||S.sync.key.length<12){S.sync.key=newKey();persist()}
   const li=(n,t)=>'<div class="row" style="align-items:flex-start;margin-top:12px"><span class="ck" style="width:26px;height:26px;border-radius:50%;background:var(--holo);color:#2b1c5a;display:grid;place-items:center;flex:none;font-family:Mitr;font-size:13px">'+n+'</span><span class="sp">'+t+'</span></div>';
   openSheet('<div class="row"><h2 class="sp" style="font-size:22px">ตั้งค่าซิงก์</h2><button class="bub" onclick="closeSheet()" aria-label="ปิด">✕</button></div><p class="sm mute">ทำครั้งเดียว แนะนำให้ทำบนคอม ใช้เวลาประมาณ 5 นาที ชื่อเมนูของ Google อาจต่างจากนี้เล็กน้อย</p>'
-  +li(1,'เปิด <b>sheets.new</b> เพื่อสร้างชีตใหม่ในบัญชี Google ของคุณ ตั้งชื่อว่า Shimmer')
+  +li(1,'เปิด <b>sheets.new</b> เพื่อสร้างชีตใหม่ในบัญชี Google ของคุณ ตั้งชื่อว่า Gemlist')
   +li(2,'ในชีต เปิดเมนู <b>Extensions (ส่วนขยาย) → Apps Script</b>')
   +li(3,'ลบโค้ดเดิมออกทั้งหมด กดปุ่มด้านล่างเพื่อคัดลอกโค้ด แล้ววางลงไป จากนั้นกดบันทึก<br><button class="btn teal s" style="margin-top:8px" onclick="copyScript()">คัดลอกโค้ดสคริปต์</button>')
   +li(4,'กด <b>Deploy → New deployment</b> เลือกชนิด <b>Web app</b> ตั้ง Execute as เป็น <b>Me</b> และ Who has access เป็น <b>Anyone</b> แล้วกด Deploy')
@@ -512,11 +512,11 @@ function vSettings(){const s=S.settings;const T=(k,l,d)=>'<button class="tog" on
   +'<div class="glass card"><div class="dsp" style="margin-bottom:8px">คำลงท้ายในข้อความตามเงิน</div>'+sg('polite',[['ค่ะ','ค่ะ'],['ครับ','ครับ'],['','ไม่ใส่']])+'</div>'
   +syncCard()
   +'<div class="glass card"><div class="dsp">ข้อมูล</div><p class="sm mute" style="margin:4px 0 12px">ข้อมูลเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้ สำรองไว้เป็นไฟล์กันหาย</p><div class="two"><button class="btn teal" onclick="expData()">สำรองข้อมูล</button><button class="btn ghost" onclick="$(\'fileImp\').click()">นำเข้าข้อมูล</button></div><div style="height:10px"></div><button class="btn danger block" onclick="wipe()">ล้างข้อมูลทั้งหมด</button></div>'
-  +'<div class="glass card"><div class="dsp">บัญชี</div><p class="sm mute" style="margin:4px 0 0">ลิงก์โปรไฟล์สาธารณะยังไม่มีในเวอร์ชันนี้</p></div><p class="xs mute" style="text-align:center">Shimmer · เวอร์ชันทดลอง 0.5</p>'}
+  +'<div class="glass card"><div class="dsp">บัญชี</div><p class="sm mute" style="margin:4px 0 0">ลิงก์โปรไฟล์สาธารณะยังไม่มีในเวอร์ชันนี้</p></div><p class="xs mute" style="text-align:center">Gemlist · เวอร์ชันทดลอง 0.5</p>'}
 function togS(k){S.settings[k]=!S.settings[k];S.su=Date.now();save();render()}
 function setS(k,v){S.settings[k]=v;S.su=Date.now();save();render()}
-function expData(){flush();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{sync:undefined}),null,1)],{type:'application/json'}));a.download='shimmer-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('สำรองข้อมูลแล้ว')}catch(e){toast('สำรองไม่สำเร็จในเบราว์เซอร์นี้')}}
-$('fileImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs)||!d.profile)throw 0;if(!confirm('นำเข้าข้อมูลนี้แทนข้อมูลปัจจุบันทั้งหมด?'))return;const m=merge(d),now=Date.now(),del=Object.assign({},S.deleted),ids={};m.jobs.forEach(j=>{ids[j.id]=1;j.u=now;j.sample=false;delete del[j.id]});S.jobs.forEach(j=>{if(!ids[j.id])del[j.id]=now});m.sync=S.sync;m.deleted=del;m.pu=now;m.su=now;m.sample=false;m.onboarded=true;S=m;save();render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Shimmer')}};r.readAsText(f)};
+function expData(){flush();try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.assign({},S,{sync:undefined}),null,1)],{type:'application/json'}));a.download='gemlist-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();toast('สำรองข้อมูลแล้ว')}catch(e){toast('สำรองไม่สำเร็จในเบราว์เซอร์นี้')}}
+$('fileImp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.jobs)||!d.profile)throw 0;if(!confirm('นำเข้าข้อมูลนี้แทนข้อมูลปัจจุบันทั้งหมด?'))return;const m=merge(d),now=Date.now(),del=Object.assign({},S.deleted),ids={};m.jobs.forEach(j=>{ids[j.id]=1;j.u=now;j.sample=false;delete del[j.id]});S.jobs.forEach(j=>{if(!ids[j.id])del[j.id]=now});m.sync=S.sync;m.deleted=del;m.pu=now;m.su=now;m.sample=false;m.onboarded=true;S=m;save();render();toast('นำเข้าข้อมูลแล้ว')}catch(x){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองของ Gemlist')}};r.readAsText(f)};
 function wipe(){if(!confirm(S.sync.url?'ล้างข้อมูลในเครื่องนี้และยกเลิกการเชื่อมต่อ? ข้อมูลใน Google Sheet จะยังอยู่':'ล้างงานและโปรไฟล์ทั้งหมดในเครื่องนี้? กู้คืนไม่ได้'))return;clearTimeout(syncT);clearTimeout(retryT);clearTimeout(soonT);soonT=0;S=blank();try{localStorage.removeItem(SK)}catch(e){}mem=null;tab='home';render()}
 render();
 if(S.sync.url)doSync();
